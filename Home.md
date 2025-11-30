@@ -40,7 +40,55 @@ If you decide to use service account to call the API, you can follow the steps b
 
 - Test the python to access APIs
   - Now it is time to verify if we can properly call the API services from the local python script via access to the .json file.
-    
+  - For Google Speech-to-Text API, I use the following code to verify the connection:
+    ```python
+    import os
+    from google.cloud import speech
+
+    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "<path-to-your-json-file>"
+
+    def speech_to_text(
+        config: speech.RecognitionConfig,
+        audio: speech.RecognitionAudio,
+    ) -> speech.RecognizeResponse:
+        client = speech.SpeechClient()
+        # Synchronous speech recognition request
+        response = client.recognize(config=config, audio=audio)
+        return response
+
+    def print_response(response: speech.RecognizeResponse):
+        for result in response.results:
+            print_result(result)
+
+    def print_result(result: speech.SpeechRecognitionResult, show_timestamp: bool = True):
+        best_alternative = result.alternatives[0]
+        print("-" * 80)
+        print(f"language_code: {result.language_code}")
+        print(f"transcript:    {best_alternative.transcript}")
+        print(f"confidence:    {best_alternative.confidence:.0%}")
+
+        # timestamp
+        if show_timestamp:
+            print("-" * 80)
+            # needs enable_word_time_offsets = True in config.
+            for word in best_alternative.words:
+                start_s = word.start_time.total_seconds()
+                end_s = word.end_time.total_seconds()
+                print(f"{start_s:>7.3f} | {end_s:>7.3f} | {word.word}")
+
+    if __name__ == "__main__":
+        config = speech.RecognitionConfig(
+            language_code="fr-FR",
+            enable_automatic_punctuation=True,
+            enable_word_time_offsets=True,
+        )
+        audio = speech.RecognitionAudio(
+            uri="gs://cloud-samples-data/speech/corbeau_renard.flac",
+        )
+
+        response = speech_to_text(config, audio)
+        print_response(response)
+    ```
 
 
   
