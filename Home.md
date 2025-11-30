@@ -14,7 +14,7 @@ If you decide to use service account to call the API, you can follow the steps b
     <img width="370" height="66" alt="image" src="https://github.com/user-attachments/assets/31442aaf-9d01-4dc0-8377-ab84249c93d2" /> <br>
     <img height=50% alt="image" src="https://github.com/user-attachments/assets/5298f234-045c-45df-b70c-881d8319dbcc" />
   - Then in the search bar, search which API services in the project that you wish to activate, only then theses services can be used inside your project. In our example, we search for "speech", and find the following 4 results. Then if the project is to build a end to end conversation chatbot with user, then we can activate "speech to text" and "text to speech", as shown below.
-    <img width="1309" height="717" alt="image" src="https://github.com/user-attachments/assets/a96381cd-f594-4c64-ac25-2fb50192b973" /> <br>
+    <img alt="image" src="https://github.com/user-attachments/assets/a96381cd-f594-4c64-ac25-2fb50192b973" /> <br>
     <img width="662" height="306" alt="image" src="https://github.com/user-attachments/assets/11c97d8d-cd9e-4f52-976f-57f9a366ed5e" /> <br>
     <img width="662" height="306" alt="image" src="https://github.com/user-attachments/assets/09c2532e-b7ba-4841-8b47-db50849bbf2d" />
 
@@ -28,11 +28,11 @@ If you decide to use service account to call the API, you can follow the steps b
   - We don't need "Principals with access", so we can skip it by directly clicking on "Done". <br>
     <img width="719" height="452" alt="image" src="https://github.com/user-attachments/assets/e4ccb61b-0fe3-49d2-8f86-caf13d472e68" />
   - You will see that a new service account has been created, as shown in the screenshot below. <br>
-    <img width="1605" height="433" alt="image" src="https://github.com/user-attachments/assets/8149ba57-ef98-4e9e-9501-5729cacaaeca" />
+    <img alt="image" src="https://github.com/user-attachments/assets/8149ba57-ef98-4e9e-9501-5729cacaaeca" />
 
 - Now we need to download the json credential file so that the python script at your local environment can get access to GCP APIs in your project.
   - Click on the service account email link (the blue color shown in previous screenshot), then click on the tab "Key" &rarr; "Add Key" &rarr; "Create New Key". <br>
-    <img width="1863" height="828" alt="image" src="https://github.com/user-attachments/assets/20c61db7-aa13-4a38-9fd7-85dae2fb9805" />
+    <img alt="image" src="https://github.com/user-attachments/assets/20c61db7-aa13-4a38-9fd7-85dae2fb9805" />
   - In the pop-up window, choose JSON &rarr; "Create" &rarr; download the json file. <br>
     <img width="557" height="333" alt="image" src="https://github.com/user-attachments/assets/dff5cd21-b2af-433b-b9a3-fb73c47f1232" />
   - Put your json file to your local folder for easy management. In our example we choose to put it under the "~/.gcp/<file_name.json>" where `~` means the home directory and the file name is the default name created by google, like "<project_id>-2620cbcc963b.json". <br>
