@@ -89,6 +89,43 @@ If you decide to use service account to call the API, you can follow the steps b
         response = speech_to_text(config, audio)
         print_response(response)
     ```
+    ```Bash
+    Output:
+        --------------------------------------------------------------------------------
+    language_code: fr-fr
+    transcript:    Maître corbeau sur un arbre perché tenait en son bec un fromage maître Renard par l'odeur alléché lui tint à peu près ce langage et bonjour monsieur du corbeau.
+    confidence:    90%
+    --------------------------------------------------------------------------------
+      0.000 |   0.800 | Maître
+      0.800 |   1.200 | corbeau
+      1.200 |   1.400 | sur
+      1.400 |   1.600 | un
+      1.600 |   1.800 | arbre
+      1.800 |   2.200 | perché
+      2.200 |   3.000 | tenait
+      3.000 |   3.300 | en
+      3.300 |   3.400 | son
+      3.400 |   3.600 | bec
+      3.600 |   3.800 | un
+      3.800 |   4.000 | fromage
+      4.000 |   5.500 | maître
+      5.500 |   5.800 | Renard
+      5.800 |   6.400 | par
+      6.400 |   6.700 | l'odeur
+      6.700 |   7.300 | alléché
+      7.300 |   8.000 | lui
+      8.000 |   8.300 | tint
+      8.300 |   8.600 | à
+      8.600 |   8.700 | peu
+      8.700 |   8.700 | près
+      8.700 |   9.200 | ce
+      9.200 |   9.400 | langage
+      9.400 |  10.300 | et
+     10.300 |  10.900 | bonjour
+     10.900 |  11.400 | monsieur
+     11.400 |  11.800 | du
+     11.800 |  12.100 | corbeau.
+    ```
 
 
   
