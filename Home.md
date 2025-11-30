@@ -89,9 +89,9 @@ If you decide to use service account to call the API, you can follow the steps b
         response = speech_to_text(config, audio)
         print_response(response)
     ```
-    ```Bash
+    ```bash
     Output:
-        --------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------
     language_code: fr-fr
     transcript:    Maître corbeau sur un arbre perché tenait en son bec un fromage maître Renard par l'odeur alléché lui tint à peu près ce langage et bonjour monsieur du corbeau.
     confidence:    90%
@@ -126,8 +126,52 @@ If you decide to use service account to call the API, you can follow the steps b
      11.400 |  11.800 | du
      11.800 |  12.100 | corbeau.
     ```
+   - For Google Text-to-Speech API, I use the following code to verify the connection:
+    ```python
+    import os
+    from google.cloud import speech
 
+    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "<path-to-your-json-file>"
 
+    from typing import Sequence
+    import google.cloud.texttospeech as tts
+    
+    def unique_languages_from_voices(voices: Sequence[tts.Voice]):
+        language_set = set()
+        for voice in voices:
+            for language_code in voice.language_codes:
+                language_set.add(language_code)
+        return language_set
+    
+    
+    def list_languages():
+        client = tts.TextToSpeechClient()
+        response = client.list_voices()
+        languages = unique_languages_from_voices(response.voices)
+    
+        print(f" Languages: {len(languages)} ".center(60, "-"))
+        for i, language in enumerate(sorted(languages)):
+            print(f"{language:>10}", end="\n" if i % 5 == 4 else "")
+    
+    list_languages()
+    ```
+    ```bash
+    Output:
+    ---------------------- Languages: 63 -----------------------
+         af-ZA     am-ET     ar-XA     bg-BG     bn-IN
+         ca-ES    cmn-CN    cmn-TW     cs-CZ     da-DK
+         de-DE     el-GR     en-AU     en-GB     en-IN
+         en-US     es-ES     es-US     et-EE     eu-ES
+         fi-FI    fil-PH     fr-CA     fr-FR     gl-ES
+         gu-IN     he-IL     hi-IN     hr-HR     hu-HU
+         id-ID     is-IS     it-IT     ja-JP     kn-IN
+         ko-KR     lt-LT     lv-LV     ml-IN     mr-IN
+         ms-MY     nb-NO     nl-BE     nl-NL     pa-IN
+         pl-PL     pt-BR     pt-PT     ro-RO     ru-RU
+         sk-SK     sl-SI     sr-RS     sv-SE     sw-KE
+         ta-IN     te-IN     th-TH     tr-TR     uk-UA
+         ur-IN     vi-VN    yue-HK
+    ```
   
 
 
